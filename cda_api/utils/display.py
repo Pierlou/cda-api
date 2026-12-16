@@ -10,7 +10,6 @@ class PrettyPrint:
         attributes = (
             f"{f.name}={getattr(self, f.name)!r}"
             for f in fields(self)
-            if getattr(self, f.name)
-            and not isinstance(getattr(self, f.name), NullObject)
+            if getattr(self, f.name) and not isinstance(getattr(self, f.name), NullObject)
         )
         return f"{type(self).__name__}({', '.join(attributes)})"
