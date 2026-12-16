@@ -47,6 +47,7 @@ class ClinicalDocument:
         self.name: str = name
         self.realm_code: str = get(raw, "realmCode.@code")
         self.id: str = get(raw, "id.@root")
+        self.code: Code = CodeParser(raw.get("code")).parse()
         self.set_id: str = get(raw, "setId.@root")
         self.version_number: str = get(raw, "versionNumber.@value")
         self.title: str = get(raw, "title")
